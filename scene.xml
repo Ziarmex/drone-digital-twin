@@ -1,0 +1,79 @@
+<mujoco model="X2 exhaustive obstacle course">
+  <include file="x2.xml"/>
+
+  <statistic center="0 12.5 1.0" extent="15.0" meansize=".1"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-20" elevation="-20" ellipsoidinertia="true"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.15 0.2 0.25" rgb2="0.1 0.15 0.2"
+      markrgb="0.6 0.8 1.0" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="15 15" reflectance="0.1"/>
+    
+    <material name="mat_start" rgba="0.2 0.8 0.2 1"/>
+    <material name="mat_slalom" rgba="1.0 0.5 0.0 1"/>
+    <material name="mat_hurdle" rgba="0.8 0.2 0.8 1"/>
+    <material name="mat_wall" rgba="0.3 0.3 0.3 1"/>
+    <material name="mat_edge" rgba="1.0 0.9 0.1 1"/>
+    <material name="mat_tunnel" rgba="0.1 0.5 0.8 0.5"/> 
+    <material name="mat_finish" rgba="0.8 0.2 0.2 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 10 10" dir="0 0 -1" directional="true"/>
+    <geom mass="0" name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <geom mass="0" name="start_pad" type="cylinder" size="1.0 0.02" pos="0 0 0.02" material="mat_start"/>
+
+    <body name="slalom_section">
+        <geom mass="0" name="slalom1" type="cylinder" size="0.15 2.0" pos="1.0 3.0 2.0" material="mat_slalom"/>
+        <geom mass="0" name="slalom2" type="cylinder" size="0.15 2.0" pos="-1.0 4.5 2.0" material="mat_slalom"/>
+        <geom mass="0" name="slalom3" type="cylinder" size="0.15 2.0" pos="1.0 6.0 2.0" material="mat_slalom"/>
+        <geom mass="0" name="slalom4" type="cylinder" size="0.15 2.0" pos="-1.0 7.5 2.0" material="mat_slalom"/>
+        <geom mass="0" name="slalom5" type="cylinder" size="0.15 2.0" pos="1.0 9.0 2.0" material="mat_slalom"/>
+    </body>
+
+    <body name="hurdle_section">
+        <geom mass="0" name="hurdle1_base1" type="cylinder" size="0.1 0.5" pos="-1.5 12.0 0.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle1_base2" type="cylinder" size="0.1 0.5" pos="1.5 12.0 0.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle1_bar" type="box" size="1.6 0.1 0.1" pos="0 12.0 1.0" material="mat_edge"/>
+
+        <geom mass="0" name="hurdle2_base1" type="cylinder" size="0.1 1.5" pos="-1.5 14.5 1.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle2_base2" type="cylinder" size="0.1 1.5" pos="1.5 14.5 1.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle2_bar" type="box" size="1.6 0.1 0.1" pos="0 14.5 1.5" material="mat_edge"/>
+
+        <geom mass="0" name="hurdle3_base1" type="cylinder" size="0.1 0.5" pos="-1.5 17.0 0.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle3_base2" type="cylinder" size="0.1 0.5" pos="1.5 17.0 0.5" material="mat_hurdle"/>
+        <geom mass="0" name="hurdle3_bar" type="box" size="1.6 0.1 0.1" pos="0 17.0 1.0" material="mat_edge"/>
+    </body>
+
+    <body name="window_section" pos="0 20.0 0">
+        <geom mass="0" name="win_left" type="box" size="2.0 0.1 2.0" pos="-2.5 0 2.0" material="mat_wall"/>
+        <geom mass="0" name="win_right" type="box" size="2.0 0.1 2.0" pos="2.5 0 2.0" material="mat_wall"/>
+        <geom mass="0" name="win_top" type="box" size="0.5 0.1 1.0" pos="0 0 3.0" material="mat_wall"/>
+        <geom mass="0" name="win_bottom" type="box" size="0.5 0.1 0.5" pos="0 0 0.5" material="mat_wall"/>
+        
+        <geom mass="0" type="box" size="0.55 0.11 0.05" pos="0 0 1.0" material="mat_edge"/>
+        <geom mass="0" type="box" size="0.55 0.11 0.05" pos="0 0 2.0" material="mat_edge"/>
+        <geom mass="0" type="box" size="0.05 0.11 0.5" pos="-0.5 0 1.5" material="mat_edge"/>
+        <geom mass="0" type="box" size="0.05 0.11 0.5" pos="0.5 0 1.5" material="mat_edge"/>
+    </body>
+
+    <body name="tunnel_section" pos="0 24.5 1.5">
+        <geom mass="0" name="tun_floor" type="box" size="0.8 3.0 0.05" pos="0 0 -0.8" material="mat_tunnel"/>
+        <geom mass="0" name="tun_ceil" type="box" size="0.8 3.0 0.05" pos="0 0 0.8" material="mat_tunnel"/>
+        <geom mass="0" name="tun_left" type="box" size="0.05 3.0 0.8" pos="-0.8 0 0" material="mat_tunnel"/>
+        <geom mass="0" name="tun_right" type="box" size="0.05 3.0 0.8" pos="0.8 0 0" material="mat_tunnel"/>
+    </body>
+
+    <geom mass="0" name="finish_pad" type="box" size="1.5 1.5 0.05" pos="0 31.0 0.05" material="mat_finish"/>
+    
+    <geom mass="0" type="cylinder" size="0.2 0.1" pos="-1.5 31.0 0.15" material="mat_edge"/>
+    <geom mass="0" type="cylinder" size="0.2 0.1" pos="1.5 31.0 0.15" material="mat_edge"/>
+  </worldbody>
+</mujoco>
